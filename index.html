@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate AI | Learn Smarter</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f8ff;color:#17243b}
+header{background:#fff;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8edf5;position:sticky;top:0;z-index:5}
+.logo{font-size:21px;font-weight:800;color:#2463eb}
+.logo span{color:#17243b}
+select,button,textarea{font:inherit}
+select{padding:9px;border:1px solid #dce4f1;border-radius:9px;background:white}
+main{max-width:1050px;margin:auto;padding:35px 18px}
+.hero{background:linear-gradient(120deg,#1749c9,#4387ff);color:white;border-radius:22px;padding:35px 25px;margin-bottom:28px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{line-height:1.6;opacity:.94}
+.tag{display:inline-block;background:#ffffff25;padding:7px 12px;border-radius:20px;font-size:12px;margin-bottom:18px}
+.section-title{font-size:21px;margin:27px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;padding:21px;border:1px solid #e8edf5;border-radius:16px;box-shadow:0 4px 15px #182b5010}
+.card .emoji{font-size:27px;margin-bottom:13px}
+.card h3{margin-bottom:9px;font-size:17px}
+.card p{font-size:14px;color:#66738a;line-height:1.5}
+.study{margin-top:28px;background:white;padding:22px;border:1px solid #e8edf5;border-radius:18px}
+textarea{width:100%;min-height:105px;padding:14px;border:1px solid #dce4f1;border-radius:12px;resize:vertical;margin:15px 0}
+.primary{background:#2864e9;color:white;border:0;padding:13px 19px;border-radius:10px;font-weight:700;cursor:pointer}
+.primary:active{transform:scale(.98)}
+.note{font-size:12px;color:#7b8799;margin-top:12px}
+footer{text-align:center;color:#8290a5;padding:30px;font-size:13px}
+@media(max-width:500px){.hero h1{font-size:25px}main{padding:23px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">StudyMate <span>AI</span></div>
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="am">አማርኛ</option>
+  </select>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="tag" id="tag">YOUR AI LEARNING PARTNER</div>
+    <h1 id="welcome">Learn Smarter with StudyMate AI</h1>
+    <p id="intro">Your personal learning assistant. Understand lessons, summarize notes and prepare for exams.</p>
+  </section>
+
+  <h2 class="section-title" id="toolsTitle">Your Learning Tools</h2>
+
+  <section class="grid">
+    <div class="card">
+      <div class="emoji">🤖</div>
+      <h3 id="tutorTitle">AI Tutor</h3>
+      <p id="tutorDesc">Ask questions and understand difficult lessons.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📄</div>
+      <h3 id="summaryTitle">PDF Summary</h3>
+      <p id="summaryDesc">Turn long study materials into clear summaries.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📝</div>
+      <h3 id="quizTitle">Smart Quiz</h3>
+      <p id="quizDesc">Practice questions and test your knowledge.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🗂️</div>
+      <h3 id="flashTitle">Flashcards</h3>
+      <p id="flashDesc">Remember important ideas with flashcards.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📅</div>
+      <h3 id="plannerTitle">Study Planner</h3>
+      <p id="plannerDesc">Organize your study time and daily goals.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3 id="languageTitle">Two Languages</h3>
+      <p id="languageDesc">Learn in English and Amharic.</p>
+    </div>
+  </section>
+
+  <section class="study">
+    <h2 id="askTitle">Ask StudyMate</h2>
+    <p id="askDesc">What would you like to learn today?</p>
+    <textarea id="question" placeholder="Type your study question here..."></textarea>
+    <button class="primary" id="askButton" onclick="askMate()">Ask AI Tutor →</button>
+    <p class="note" id="note">AI connection will be added in the next development stage.</p>
+    <p id="response" style="margin-top:15px;color:#2463eb"></p>
+  </section>
+</main>
+
+<footer>© 2026 StudyMate AI · Learn Smarter, Every Day.</footer>
+
+<script>
+const translations={
+en:{
+tag:"YOUR AI LEARNING PARTNER",
+welcome:"Learn Smarter with StudyMate AI",
+intro:"Your personal learning assistant. Understand lessons, summarize notes and prepare for exams.",
+toolsTitle:"Your Learning Tools",
+tutorTitle:"AI Tutor",tutorDesc:"Ask questions and understand difficult lessons.",
+summaryTitle:"PDF Summary",summaryDesc:"Turn long study materials into clear summaries.",
+quizTitle:"Smart Quiz",quizDesc:"Practice questions and test your knowledge.",
+flashTitle:"Flashcards",flashDesc:"Remember important ideas with flashcards.",
+plannerTitle:"Study Planner",plannerDesc:"Organize your study time and daily goals.",
+languageTitle:"Two Languages",languageDesc:"Learn in English and Amharic.",
+askTitle:"Ask StudyMate",askDesc:"What would you like to learn today?",
+placeholder:"Type your study question here...",
+askButton:"Ask AI Tutor →",
+note:"AI connection will be added in the next development stage.",
+empty:"Please type a question first.",
+response:"Your question is ready! The real AI Tutor connection is coming next."
+},
+am:{
+tag:"የእርስዎ AI የትምህርት አጋር",
+welcome:"ከStudyMate AI ጋር በብልሃት ይማሩ",
+intro:"የግል የትምህርት ረዳትዎ። ትምህርቶችን ይረዱ፣ ማጠቃለያ ያዘጋጁ እና ለፈተና ይዘጋጁ።",
+toolsTitle:"የትምህርት መሳሪያዎች",
+tutorTitle:"AI አስተማሪ",tutorDesc:"ጥያቄዎችን ይጠይቁ እና አስቸጋሪ ትምህርቶችን ይረዱ።",
+summaryTitle:"PDF ማጠቃለያ",summaryDesc:"ረጅም የትምህርት ሰነዶችን ወደ አጭር ማጠቃለያ ይቀይሩ።",
+quizTitle:"ስማርት ፈተና",quizDesc:"ጥያቄዎችን በመለማመድ እውቀትዎን ይፈትሹ።",
+flashTitle:"Flashcards",flashDesc:"አስፈላጊ ሀሳቦችን በቀላሉ ያስታውሱ።",
+plannerTitle:"የትምህርት እቅድ",plannerDesc:"የትምህርት ጊዜዎን እና ዕለታዊ ግቦችዎን ያደራጁ።",
+languageTitle:"ሁለት ቋንቋዎች",languageDesc:"በአማርኛ እና በእንግሊዝኛ ይማሩ።",
+askTitle:"StudyMateን ይጠይቁ",askDesc:"ዛሬ ምን መማር ይፈልጋሉ?",
+placeholder:"የትምህርት ጥያቄዎን እዚህ ይጻፉ...",
+askButton:"AI አስተማሪን ይጠይቁ →",
+note:"የAI ግንኙነት በሚቀጥለው የልማት ደረጃ ይጨመራል።",
+empty:"እባክዎ መጀመሪያ ጥያቄ ይጻፉ።",
+response:"ጥያቄዎ ተዘጋጅቷል! እውነተኛው AI Tutor በቀጣይ ይገናኛል።"
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+Object.keys(t).forEach(key=>{
+const el=document.getElementById(key);
+if(el){
+if(key==="placeholder") el.placeholder=t[key];
+else el.textContent=t[key];
+}
+});
+document.documentElement.lang=lang;
+}
+
+function askMate(){
+const lang=document.getElementById("language").value;
+const q=document.getElementById("question").value.trim();
+document.getElementById("response").textContent=
+q ? translations[lang].response : translations[lang].empty;
+}
+</script>
+</body>
+</html>
